@@ -1,4 +1,5 @@
 # WARQ
+<<<<<<< HEAD
 
 A literary website for **Yousuf Ahmed Bukhari** — featuring poetry, novels, and songs readable in **Urdu**, **Roman Urdu**, and **English**.
 
@@ -49,3 +50,6 @@ public/        → Static assets including warq-logo.png
 ## Deploying
 
 For production, set `ADMIN_PASSWORD` in your environment variables. For persistent content across deploys, consider migrating from file storage to a database (e.g. Supabase, MongoDB).
+=======
+A New Novel Story
+>>>>>>> origin/main
