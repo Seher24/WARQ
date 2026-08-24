@@ -1,26 +1,46 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --warq-bg: #141414;
+  --warq-surface: #1e1e1e;
+  --warq-border: #2e2e2e;
+  --warq-text: #e8e8e8;
+  --warq-muted: #888888;
+  --warq-accent: #d4783a;
+  --background: var(--warq-bg);
+  --foreground: var(--warq-text);
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-warq-bg: var(--warq-bg);
+  --color-warq-surface: var(--warq-surface);
+  --color-warq-border: var(--warq-border);
+  --color-warq-text: var(--warq-text);
+  --color-warq-muted: var(--warq-muted);
+  --color-warq-accent: var(--warq-accent);
   --font-sans: var(--font-geist-sans);
+  --font-serif: var(--font-playfair);
+  --font-urdu: var(--font-noto-nastaliq);
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+body {
+  background: var(--warq-bg);
+  color: var(--warq-text);
+  font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+.font-urdu {
+  font-family: var(--font-noto-nastaliq), "Noto Nastaliq Urdu", serif;
+}
+
+.font-serif {
+  font-family: var(--font-playfair), Georgia, "Times New Roman", serif;
+}
+
+::selection {
+  background: var(--warq-accent);
+  color: var(--warq-bg);
 }
