@@ -22,16 +22,31 @@ export default function AdminWriterEditor({ writer }: AdminWriterEditorProps) {
     tagline: { ...writer.tagline },
   });
   const [saving, setSaving] = useState(false);
+  const [error, setError] = useState("");
 
   async function handleSave() {
     setSaving(true);
-    await fetch("/api/writer", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(form),
-    });
-    setSaving(false);
-    router.refresh();
+    setError("");
+
+    try {
+      const res = await fetch("/api/writer", {
+        method: "POST",
+        credentials: "include",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(form),
+      });
+
+      if (!res.ok) {
+        const data = await res.json().catch(() => ({}));
+        throw new Error(data.error || "Failed to save profile");
+      }
+
+      router.refresh();
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Failed to save profile");
+    } finally {
+      setSaving(false);
+    }
   }
 
   return (
@@ -48,6 +63,12 @@ export default function AdminWriterEditor({ writer }: AdminWriterEditorProps) {
           </div>
           <AdminLogout />
         </div>
+
+        {error && (
+          <p className="mb-6 rounded-lg border border-red-400/30 bg-red-400/10 px-4 py-3 text-sm text-red-400">
+            {error}
+          </p>
+        )}
 
         <div className="rounded-xl border border-warq-border bg-warq-surface p-6 space-y-6">
           <div>
@@ -81,6 +102,7 @@ export default function AdminWriterEditor({ writer }: AdminWriterEditorProps) {
             rows={5}
           />
           <button
+            type="button"
             onClick={handleSave}
             disabled={saving}
             className="rounded-lg bg-warq-accent px-6 py-2 text-sm font-medium text-warq-bg disabled:opacity-50"

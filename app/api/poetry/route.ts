@@ -9,6 +9,8 @@ import {
 import { generateId } from "@/lib/utils";
 import type { Poetry } from "@/lib/types";
 
+export const dynamic = "force-dynamic";
+
 export async function GET(request: Request) {
   const { searchParams } = new URL(request.url);
   const id = searchParams.get("id");

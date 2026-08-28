@@ -40,10 +40,7 @@ export default function WarqLogo({
 
   if (linked) {
     return (
-      <Link
-        href="/"
-        className="inline-block transition-opacity hover:opacity-90"
-      >
+      <Link href="/" className="inline-block transition-opacity hover:opacity-90">
         {image}
       </Link>
     );

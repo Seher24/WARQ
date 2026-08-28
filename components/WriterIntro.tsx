@@ -1,8 +1,4 @@
-"use client";
-
 import type { WriterProfile } from "@/lib/types";
-import LanguageProvider from "@/components/LanguageProvider";
-import { MultilingualReader } from "@/components/ContentReader";
 import WarqLogo from "@/components/WarqLogo";
 
 interface WriterIntroProps {
@@ -17,21 +13,13 @@ export default function WriterIntro({ writer }: WriterIntroProps) {
         <WarqLogo size="xl" linked priority className="mx-auto drop-shadow-lg drop-shadow-warq-accent/10" />
         <p className="mt-6 text-lg text-warq-accent">{writer.title}</p>
 
-        <div className="mt-10">
-          <LanguageProvider>
-            {(language) => (
-              <div className="space-y-4">
-                <p className="font-serif text-xl italic text-warq-accent/90">
-                  <MultilingualReader text={writer.tagline} language={language} />
-                </p>
-                <MultilingualReader
-                  text={writer.bio}
-                  language={language}
-                  className="mx-auto max-w-2xl text-base text-warq-muted"
-                />
-              </div>
-            )}
-          </LanguageProvider>
+        <div className="mt-10 space-y-4">
+          <p className="font-serif text-xl italic text-warq-accent/90">
+            {writer.tagline.english}
+          </p>
+          <p className="mx-auto max-w-2xl text-base leading-relaxed text-warq-muted">
+            {writer.bio.english}
+          </p>
         </div>
       </div>
     </section>
