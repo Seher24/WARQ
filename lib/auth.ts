@@ -1,7 +1,5 @@
 import { cookies } from "next/headers";
-
-const ADMIN_COOKIE = "warq_admin_session";
-const SESSION_VALUE = "authenticated";
+import { ADMIN_COOKIE, SESSION_VALUE } from "./constants";
 
 export function getAdminPassword(): string {
   return process.env.ADMIN_PASSWORD || "warq-admin-2026";

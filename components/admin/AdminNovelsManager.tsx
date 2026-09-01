@@ -1,10 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import Link from "next/link";
 import { useRouter } from "next/navigation";
-import PageLayout from "@/components/PageLayout";
-import AdminLogout from "@/components/AdminLogout";
 import MultilingualInput from "@/components/admin/MultilingualInput";
 import type { Novel, NovelChapter } from "@/lib/types";
 import { emptyMultilingualText, generateId } from "@/lib/utils";
@@ -146,26 +143,21 @@ export default function AdminNovelsManager({ novels }: AdminNovelsManagerProps) 
   const showFormPanel = showForm;
 
   return (
-    <PageLayout>
-      <div className="mx-auto max-w-4xl px-6 py-12">
+    <div className="max-w-4xl">
         <div className="mb-8 flex items-center justify-between">
           <div>
-            <Link href="/admin/dashboard" className="text-sm text-warq-muted hover:text-warq-accent">
-              ← Dashboard
-            </Link>
-            <h1 className="mt-2 font-serif text-3xl font-bold text-warq-text">
+            <h1 className="font-serif text-3xl font-bold text-warq-text">
               Manage Novels
             </h1>
+            <p className="mt-1 text-sm text-warq-muted">Create novels and manage chapters</p>
           </div>
-          <div className="flex gap-2">
-            <button
-              onClick={startNew}
-              className="rounded-lg bg-warq-accent px-4 py-2 text-sm font-medium text-warq-bg"
-            >
-              Add New
-            </button>
-            <AdminLogout />
-          </div>
+          <button
+            type="button"
+            onClick={startNew}
+            className="rounded-lg bg-warq-accent px-4 py-2 text-sm font-medium text-warq-bg hover:opacity-90"
+          >
+            Add New
+          </button>
         </div>
 
         {error && (
@@ -175,7 +167,7 @@ export default function AdminNovelsManager({ novels }: AdminNovelsManagerProps) 
         )}
 
         {showFormPanel && (
-          <div className="mb-10 rounded-xl border border-warq-border bg-warq-surface p-6 space-y-6">
+          <div className="mb-10 rounded-xl border border-warq-admin-border bg-warq-admin-card p-6 space-y-6">
             <h2 className="font-serif text-xl font-semibold text-warq-text">
               {editing ? "Edit Novel" : "New Novel"}
             </h2>
@@ -273,7 +265,7 @@ export default function AdminNovelsManager({ novels }: AdminNovelsManagerProps) 
           {items.map((novel) => (
             <div
               key={novel.id}
-              className="flex items-center justify-between rounded-xl border border-warq-border bg-warq-surface p-5"
+              className="flex items-center justify-between rounded-xl border border-warq-admin-border bg-warq-admin-card p-5"
             >
               <div>
                 <h3 className="font-medium text-warq-text">
@@ -302,7 +294,6 @@ export default function AdminNovelsManager({ novels }: AdminNovelsManagerProps) 
             </div>
           ))}
         </div>
-      </div>
-    </PageLayout>
+    </div>
   );
 }

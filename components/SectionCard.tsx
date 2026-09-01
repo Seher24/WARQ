@@ -18,19 +18,20 @@ export default function SectionCard({
   return (
     <Link
       href={href}
-      className="group relative overflow-hidden rounded-2xl border border-warq-border bg-warq-surface p-8 transition-all hover:border-warq-accent/50 hover:shadow-lg hover:shadow-warq-accent/5"
+      className="group relative flex flex-col overflow-hidden rounded-2xl border border-warq-border bg-warq-surface p-8 transition-all duration-300 hover:-translate-y-1 hover:border-warq-accent/40 hover:shadow-xl hover:shadow-warq-accent/5"
     >
-      <div className="mb-4 text-warq-accent">{icon}</div>
-      <h3 className="font-serif text-2xl font-bold text-warq-text group-hover:text-warq-accent transition-colors">
+      <div className="mb-5 inline-flex h-12 w-12 items-center justify-center rounded-xl bg-warq-accent/10 text-warq-accent transition-colors group-hover:bg-warq-accent/20">
+        {icon}
+      </div>
+      <h3 className="font-serif text-2xl font-bold text-warq-text transition-colors group-hover:text-warq-accent">
         {title}
       </h3>
-      <p className="mt-2 text-warq-muted leading-relaxed">{description}</p>
+      <p className="mt-3 flex-1 leading-relaxed text-warq-muted">{description}</p>
       {count !== undefined && (
-        <p className="mt-4 text-sm text-warq-accent/80">
-          {count} {count === 1 ? "item" : "items"}
+        <p className="mt-6 text-sm font-medium text-warq-accent">
+          {count} {count === 1 ? "piece" : "pieces"} &rarr;
         </p>
       )}
-      <div className="absolute -right-4 -bottom-4 h-24 w-24 rounded-full bg-warq-accent/5 transition-transform group-hover:scale-150" />
     </Link>
   );
 }

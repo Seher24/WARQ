@@ -1,6 +1,9 @@
 import PageLayout from "@/components/PageLayout";
+import PageHero from "@/components/PageHero";
 import SongList from "@/components/SongList";
 import { getSongs } from "@/lib/data";
+
+export const dynamic = "force-dynamic";
 
 export const metadata = {
   title: "Songs — WARQ",
@@ -12,13 +15,11 @@ export default async function SongsPage() {
 
   return (
     <PageLayout>
+      <PageHero
+        title="Songs"
+        subtitle="Lyrical compositions with video performances"
+      />
       <div className="mx-auto max-w-4xl px-6 py-12">
-        <div className="mb-10 text-center">
-          <h1 className="font-serif text-4xl font-bold text-warq-text">Songs</h1>
-          <p className="mt-2 text-warq-muted">
-            Lyrical compositions with YouTube videos
-          </p>
-        </div>
         <SongList songs={songs} />
       </div>
     </PageLayout>

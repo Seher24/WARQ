@@ -3,6 +3,9 @@ import { isAdminAuthenticated } from "@/lib/auth";
 import { deleteSong, getSongs, getSong, saveSong } from "@/lib/data";
 import { generateId } from "@/lib/utils";
 import type { Song } from "@/lib/types";
+import { jsonError } from "@/lib/api-error";
+
+export const dynamic = "force-dynamic";
 
 export async function GET(request: Request) {
   const { searchParams } = new URL(request.url);
@@ -24,16 +27,20 @@ export async function POST(request: Request) {
   }
   const body = await request.json();
   const now = new Date().toISOString();
-  const song: Song = {
-    id: body.id || generateId("song"),
-    title: body.title,
-    youtubeUrl: body.youtubeUrl,
-    description: body.description,
-    createdAt: body.createdAt || now,
-    updatedAt: now,
-  };
-  await saveSong(song);
-  return NextResponse.json(song);
+  try {
+    const song: Song = {
+      id: body.id || generateId("song"),
+      title: body.title,
+      youtubeUrl: body.youtubeUrl,
+      description: body.description,
+      createdAt: body.createdAt || now,
+      updatedAt: now,
+    };
+    await saveSong(song);
+    return NextResponse.json(song);
+  } catch (error) {
+    return NextResponse.json(jsonError(error), { status: 500 });
+  }
 }
 
 export async function DELETE(request: Request) {

@@ -8,6 +8,7 @@ import {
 } from "@/lib/data";
 import { generateId } from "@/lib/utils";
 import type { Poetry } from "@/lib/types";
+import { jsonError } from "@/lib/api-error";
 
 export const dynamic = "force-dynamic";
 
@@ -29,17 +30,21 @@ export async function POST(request: Request) {
   if (!(await isAdminAuthenticated())) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
-  const body = await request.json();
-  const now = new Date().toISOString();
-  const poetry: Poetry = {
-    id: body.id || generateId("poem"),
-    title: body.title,
-    content: body.content,
-    createdAt: body.createdAt || now,
-    updatedAt: now,
-  };
-  await savePoetry(poetry);
-  return NextResponse.json(poetry);
+  try {
+    const body = await request.json();
+    const now = new Date().toISOString();
+    const poetry: Poetry = {
+      id: body.id || generateId("poem"),
+      title: body.title,
+      content: body.content,
+      createdAt: body.createdAt || now,
+      updatedAt: now,
+    };
+    await savePoetry(poetry);
+    return NextResponse.json(poetry);
+  } catch (error) {
+    return NextResponse.json(jsonError(error), { status: 500 });
+  }
 }
 
 export async function DELETE(request: Request) {

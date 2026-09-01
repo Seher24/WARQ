@@ -1,12 +1,18 @@
 @import "tailwindcss";
 
 :root {
-  --warq-bg: #141414;
-  --warq-surface: #1e1e1e;
-  --warq-border: #2e2e2e;
-  --warq-text: #e8e8e8;
-  --warq-muted: #888888;
+  --warq-bg: #0f0f0f;
+  --warq-surface: #1a1a1a;
+  --warq-border: #2a2a2a;
+  --warq-text: #f0ece6;
+  --warq-muted: #9a9590;
   --warq-accent: #d4783a;
+  --warq-accent-glow: rgba(212, 120, 58, 0.15);
+  --warq-admin-bg: #111111;
+  --warq-admin-sidebar: #0a0a0a;
+  --warq-admin-border: #252525;
+  --warq-admin-card: #161616;
+  --warq-admin-hover: #1f1f1f;
   --background: var(--warq-bg);
   --foreground: var(--warq-text);
 }
@@ -20,6 +26,11 @@
   --color-warq-text: var(--warq-text);
   --color-warq-muted: var(--warq-muted);
   --color-warq-accent: var(--warq-accent);
+  --color-warq-admin-bg: var(--warq-admin-bg);
+  --color-warq-admin-sidebar: var(--warq-admin-sidebar);
+  --color-warq-admin-border: var(--warq-admin-border);
+  --color-warq-admin-card: var(--warq-admin-card);
+  --color-warq-admin-hover: var(--warq-admin-hover);
   --font-sans: var(--font-geist-sans);
   --font-serif: var(--font-playfair);
   --font-urdu: var(--font-noto-nastaliq);
@@ -43,4 +54,14 @@ body {
 ::selection {
   background: var(--warq-accent);
   color: var(--warq-bg);
+}
+
+.warq-glow {
+  background: radial-gradient(ellipse 80% 50% at 50% -20%, var(--warq-accent-glow), transparent);
+}
+
+.warq-divider {
+  height: 1px;
+  background: linear-gradient(to right, transparent, var(--warq-accent), transparent);
+  opacity: 0.3;
 }

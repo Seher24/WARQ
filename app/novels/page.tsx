@@ -1,6 +1,9 @@
 import PageLayout from "@/components/PageLayout";
+import PageHero from "@/components/PageHero";
 import NovelList from "@/components/NovelList";
 import { getNovels } from "@/lib/data";
+
+export const dynamic = "force-dynamic";
 
 export const metadata = {
   title: "Novels — WARQ",
@@ -12,13 +15,11 @@ export default async function NovelsPage() {
 
   return (
     <PageLayout>
+      <PageHero
+        title="Novels"
+        subtitle="Stories to explore chapter by chapter, in your chosen language"
+      />
       <div className="mx-auto max-w-4xl px-6 py-12">
-        <div className="mb-10 text-center">
-          <h1 className="font-serif text-4xl font-bold text-warq-text">Novels</h1>
-          <p className="mt-2 text-warq-muted">
-            Stories in Urdu, Roman Urdu, and English
-          </p>
-        </div>
         <NovelList novels={novels} />
       </div>
     </PageLayout>

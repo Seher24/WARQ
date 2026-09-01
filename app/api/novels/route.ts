@@ -3,6 +3,9 @@ import { isAdminAuthenticated } from "@/lib/auth";
 import { deleteNovel, getNovels, getNovel, saveNovel } from "@/lib/data";
 import { generateId } from "@/lib/utils";
 import type { Novel } from "@/lib/types";
+import { jsonError } from "@/lib/api-error";
+
+export const dynamic = "force-dynamic";
 
 export async function GET(request: Request) {
   const { searchParams } = new URL(request.url);
@@ -24,16 +27,20 @@ export async function POST(request: Request) {
   }
   const body = await request.json();
   const now = new Date().toISOString();
-  const novel: Novel = {
-    id: body.id || generateId("novel"),
-    title: body.title,
-    description: body.description,
-    chapters: body.chapters || [],
-    createdAt: body.createdAt || now,
-    updatedAt: now,
-  };
-  await saveNovel(novel);
-  return NextResponse.json(novel);
+  try {
+    const novel: Novel = {
+      id: body.id || generateId("novel"),
+      title: body.title,
+      description: body.description,
+      chapters: body.chapters || [],
+      createdAt: body.createdAt || now,
+      updatedAt: now,
+    };
+    await saveNovel(novel);
+    return NextResponse.json(novel);
+  } catch (error) {
+    return NextResponse.json(jsonError(error), { status: 500 });
+  }
 }
 
 export async function DELETE(request: Request) {
